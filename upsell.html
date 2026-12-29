@@ -17,6 +17,9 @@
   h2{font-weight:700;font-size:36px;line-height:1.25;color:#272525;margin-top:4px}
   .aviso{color:#ff0707;font-weight:700;font-size:17px;line-height:1.4;margin:22px auto 22px;max-width:860px}
   #vturb-slot{max-width:400px;margin:0 auto}
+  .esconder{display:none}
+  .btn-nao{display:block;max-width:400px;margin:18px auto 0;background:#ff0000;color:#fff;text-decoration:none;font-weight:700;font-size:17px;line-height:1.3;padding:16px 18px;border-radius:8px;box-shadow:0 4px 0 #b30000}
+  .btn-nao:hover{background:#e00000}
   .placeholder{position:relative;width:100%;padding-top:177.78%;background:#000}
   @media(max-width:767px){
     .bar{font-size:18px;padding:10px 12px}
@@ -37,6 +40,19 @@
       <vturb-smartplayer id="vid-6b34041d3c2715909dcefc3e" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/67a78b67-823c-4bcd-873c-dde787f38826/players/6b34041d3c2715909dcefc3e/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
     </div>
     <!-- FIM DO VÍDEO DA VTURB -->
+
+    <!-- BOTÃO QUE APARECE AOS 7:10 DO VÍDEO -->
+    <a class="btn-nao esconder" href="https://biannca-funil.vercel.app/downsell">Não quero nesse momento, quero acessar área de membros</a>
+    <script type="text/javascript">
+      (function(){
+        var SEGUNDOS = 430; /* 7 minutos e 10 segundos */
+        var player = document.querySelector("vturb-smartplayer");
+        if(!player) return;
+        player.addEventListener("player:ready", function(){
+          player.displayHiddenElements(SEGUNDOS, [".esconder"], { persist: true });
+        });
+      })();
+    </script>
   </main>
 </body>
 </html>
