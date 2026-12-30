@@ -15,6 +15,9 @@
   main{max-width:1140px;margin:0 auto;padding:22px 16px 60px;text-align:center}
   h1{font-weight:600;font-size:30px;line-height:1.4;color:#272525;max-width:860px;margin:0 auto 20px}
   #vturb-slot{max-width:400px;margin:0 auto}
+  .btn-acesso.esconder{display:none}
+  .btn-acesso{display:block;max-width:400px;margin:18px auto 0;background:#ff0000;color:#fff;text-decoration:none;font-weight:700;font-size:17px;line-height:1.3;padding:16px 18px;border-radius:8px;box-shadow:0 4px 0 #b30000;text-align:center}
+  .btn-acesso:hover{background:#e00000}
   .placeholder{position:relative;width:100%;padding-top:177.78%;background:#000}
   @media(max-width:767px){
     .bar{font-size:18px;padding:10px 12px}
@@ -29,9 +32,22 @@
 
     <!-- VÍDEO DA VTURB: cole aqui o código do player, no lugar do bloco .placeholder -->
     <div id="vturb-slot">
-      <div class="placeholder"></div>
+      <vturb-smartplayer id="vid-6b34f2eb1e19434edcc04edc" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/67a78b67-823c-4bcd-873c-dde787f38826/players/6b34f2eb1e19434edcc04edc/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
     </div>
     <!-- FIM DO VÍDEO DA VTURB -->
+
+    <!-- BOTÃO QUE APARECE AOS 0:55 DO VÍDEO -->
+    <a class="btn-acesso esconder" href="https://app.hub.la/m/HXO4O6gbeL1bmO2EOdzP">Acessar área de membros</a>
+    <script type="text/javascript">
+      (function(){
+        var SEGUNDOS = 55;
+        var player = document.querySelector("vturb-smartplayer");
+        if(!player) return;
+        player.addEventListener("player:ready", function(){
+          player.displayHiddenElements(SEGUNDOS, [".esconder"], { persist: true });
+        });
+      })();
+    </script>
   </main>
 </body>
 </html>
